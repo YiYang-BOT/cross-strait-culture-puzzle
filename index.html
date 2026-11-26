@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>河山为卷 · 两岸同心 — 华灿奖参赛作品</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 页 1 · 欢迎页 ============ -->
+<section class="page active" id="page-home">
+  <div class="paper-bg"></div>
+  <div class="home-wrap">
+    <header class="home-head">
+      <div class="head-mark">华灿奖 · 创意设计类</div>
+      <h1 class="home-title">河山为卷<span class="title-dot">·</span>两岸同心</h1>
+      <p class="home-sub">Web 轻交互拼图</p>
+      <p class="home-intro">以黄河为脉，以岩画为笔，以纹样为章。<br>在轻点拼合之间，读懂宁夏的山河故事与两岸同心的文化深情。</p>
+    </header>
+
+    <div class="gate-frame">
+      <img src="assets/welcome-gate.jpg" alt="连接两岸的文化之门" class="gate-img">
+      <!-- 点击门中央跳转 -->
+      <button class="gate-hotspot" id="gateBtn" aria-label="点击文化之门进入关卡选择">
+        <span class="gate-pulse"></span>
+        <span class="gate-hint"><span class="gate-hint-cn">推 门 入 画</span><span class="gate-hint-en">ENTER THE SCROLL</span></span>
+      </button>
+      <span class="gate-caption">点击光门中央，步入画卷</span>
+    </div>
+
+    <footer class="home-foot">
+      <div class="team-info">
+        <span class="team-label">创作团队</span>
+        <span class="team-name">宁韵同心队</span>
+      </div>
+      <p class="slogan">一河连两岸，同心共华夏</p>
+      <div class="home-btns">
+        <button class="btn btn-primary" id="startBtn">开始游戏 <span class="btn-arrow">→</span></button>
+        <button class="btn btn-outline" id="aboutBtn">作品说明</button>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 页 2 · 选关页 ============ -->
+<section class="page" id="page-levels">
+  <div class="paper-bg"></div>
+  <div class="inner-wrap">
+    <header class="sub-head">
+      <button class="btn-back" data-go="home">← 返回首页</button>
+      <div class="head-center">
+        <h2 class="page-title">择 卷 而 入</h2>
+        <p class="page-subtitle">四幅画卷，四段文化旅程 · 难度依次递增</p>
+      </div>
+      <div class="head-spacer"></div>
+    </header>
+
+    <div class="level-grid" id="levelGrid"><!-- JS 渲染 --></div>
+
+    <p class="levels-tip">提示：每拼好一块碎片，都会解锁一张文化故事卡。全部拼合后，将呈现两岸同心寄语。</p>
+  </div>
+</section>
+
+<!-- ============ 页 3 · 游戏主页面 ============ -->
+<section class="page" id="page-game">
+  <div class="paper-bg"></div>
+  <div class="inner-wrap game-wrap">
+    <header class="game-head">
+      <button class="btn-back" id="gameBackBtn">← 返回选卷</button>
+      <div class="head-center">
+        <h2 class="page-title game-level-title" id="gameLevelTitle">黄河画卷</h2>
+        <p class="page-subtitle" id="gameLevelSub">简单 · 3×3</p>
+      </div>
+      <div class="head-spacer"></div>
+    </header>
+
+    <div class="game-layout">
+      <!-- 左：拼图区 -->
+      <div class="puzzle-col">
+        <div class="puzzle-board" id="puzzleBoard"></div>
+        <p class="puzzle-rule">规则：点击两块碎片互相交换位置，拼好全部即自动通关。<br>每归位一块，都会解锁一段文化故事。</p>
+      </div>
+
+      <!-- 右：侧边栏 -->
+      <aside class="side-col">
+        <div class="side-card preview-card">
+          <h3 class="side-title">原图预览</h3>
+          <div class="preview-box"><img id="previewImg" src="" alt="原图预览"></div>
+          <p class="preview-caption" id="previewCaption">黄河画卷</p>
+        </div>
+
+        <div class="side-card stat-card">
+          <div class="stat-item">
+            <span class="stat-label">用时</span>
+            <span class="stat-value" id="timerVal">00:00</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">步数</span>
+            <span class="stat-value" id="stepsVal">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">已归位</span>
+            <span class="stat-value" id="solvedVal">0/9</span>
+          </div>
+        </div>
+
+        <div class="side-card story-card">
+          <h3 class="side-title">文化故事卡 <span class="story-count" id="storyCount">0 张</span></h3>
+          <div class="story-list" id="storyList">
+            <p class="story-empty">拼好碎片后，故事会在这里点亮…</p>
+          </div>
+        </div>
+
+        <div class="side-actions">
+          <button class="btn btn-outline" id="resetBtn">↺ 重置拼图</button>
+          <button class="btn btn-outline" data-go="levels">返回选卷</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页 4 · 作品说明 ============ -->
+<section class="page" id="page-about">
+  <div class="paper-bg"></div>
+  <div class="inner-wrap about-wrap">
+    <header class="sub-head">
+      <button class="btn-back" data-go="home">← 返回首页</button>
+      <div class="head-center">
+        <h2 class="page-title">作 品 说 明</h2>
+        <p class="page-subtitle">以数字之笔，绘同心之卷</p>
+      </div>
+      <div class="head-spacer"></div>
+    </header>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <h3><span class="about-num">壹</span>作品定位</h3>
+        <p>《河山为卷 · 两岸同心》是一件面向华灿奖的创意设计类 Web 轻交互作品。以宁夏地域文化为根，以两岸文化交融、民族团结为魂，用轻量的网页拼图让观者在互动中读懂文化、记住故事。无需后端，纯前端 HTML + CSS + JavaScript 实现。</p>
+      </article>
+      <article class="about-card">
+        <h3><span class="about-num">贰</span>设计理念</h3>
+        <p>门，是连接，也是邀请。欢迎页的粒子光门将宁夏山河、贺兰岩画、西夏与回族纹样纳于同一画面；点击门心，观者"推门入画"，由观者变为参与者。四幅画卷层层递进：从母亲河的奔流，到石刻的千年回响，再到纹样的交融与两岸的同心。</p>
+      </article>
+      <article class="about-card">
+        <h3><span class="about-num">叁</span>四幕画卷</h3>
+        <ul class="about-list">
+          <li><b>黄河画卷 · 3×3</b>：雪域河源、黄土峡谷、塞上江南、丝路驼铃、丹霞地貌、枸杞长枣、河畔湿地、入海口——九块碎片讲述母亲河的完整故事。</li>
+          <li><b>贺兰岩画 · 3×3</b>：太阳神、狩猎、岩羊、驼队、手印与舞者，刻在石头上的史前画廊。</li>
+          <li><b>西夏 · 回族纹样 · 4×4</b>：西夏文、八宝纹、莲花纹与伊斯兰几何美学交相辉映，见证多元一体的中华文明。</li>
+          <li><b>两岸同心 · 4×4</b>：青山相对、光桥相连、双环相扣，以图载道，祈愿同心同行。</li>
+        </ul>
+      </article>
+      <article class="about-card">
+        <h3><span class="about-num">肆</span>交互亮点</h3>
+        <p>点击两块碎片即可交换位置，拼图自动判定通关。每归位一块，弹出一张"文化故事卡"，让通关之外更有知识收获；通关时呈现文化总结与两岸同心寄语。计时、步数、归位数与故事卡收藏，让互动有目标、有节奏、有温度。</p>
+      </article>
+    </div>
+
+    <div class="about-foot">
+      <div><span class="foot-label">创作团队</span><span class="foot-value">宁韵同心队</span></div>
+      <div><span class="foot-label">作品标语</span><span class="foot-value">一河连两岸，同心共华夏</span></div>
+      <div><span class="foot-label">技术形式</span><span class="foot-value">HTML · CSS · JavaScript</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 文化故事卡弹窗 ============ -->
+<div class="modal-layer" id="storyModal" aria-hidden="true">
+  <div class="story-pop" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="pop-seal">文</div>
+    <div class="pop-index" id="storyIndex">第 1 块 / 共 9 块</div>
+    <h3 class="pop-title" id="storyTitle">雪域河源</h3>
+    <div class="pop-rule"></div>
+    <p class="pop-text" id="storyText"></p>
+    <button class="btn btn-primary pop-btn" id="storyNextBtn">收下这张文化卡 →</button>
+    <div class="pop-deco pop-deco-l"></div><div class="pop-deco pop-deco-r"></div>
+  </div>
+</div>
+
+<!-- ============ 通关弹窗 ============ -->
+<div class="modal-layer" id="winModal" aria-hidden="true">
+  <div class="win-pop" role="dialog" aria-modal="true">
+    <div class="win-rays"></div>
+    <div class="win-seal">成</div>
+    <h3 class="win-title">画 卷 已 成</h3>
+    <p class="win-sub" id="winSub">黄河画卷 · 拼合完成</p>
+    <div class="win-content">
+      <p class="win-culture" id="winCulture"></p>
+      <div class="win-wish">
+        <span class="wish-label">两岸同心寄语</span>
+        <p id="winWish"></p>
+      </div>
+    </div>
+    <p class="win-stat" id="winStat"></p>
+    <div class="win-btns">
+      <button class="btn btn-outline" id="winReplayBtn">再拼一次</button>
+      <button class="btn btn-primary" id="winBackBtn">返回选卷 →</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

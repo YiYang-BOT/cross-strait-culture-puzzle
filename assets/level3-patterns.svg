@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 608" width="1080" height="608">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173b57"/>
+      <stop offset="0.5" stop-color="#1d4a63"/>
+      <stop offset="1" stop-color="#123048"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf86"/>
+      <stop offset="1" stop-color="#c6943f"/>
+    </linearGradient>
+    <pattern id="starTile" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#1b4660"/>
+      <path d="M60 6 L72 36 L102 24 L90 54 L120 60 L90 72 L102 102 L72 90 L60 120 L48 90 L18 102 L30 72 L0 60 L30 48 L18 18 L48 30 Z" fill="none" stroke="#d9ae5c" stroke-width="2" opacity="0.75"/>
+      <circle cx="60" cy="60" r="14" fill="#2e8b8b" stroke="#f0cf86" stroke-width="2"/>
+      <circle cx="60" cy="60" r="5" fill="#f0cf86"/>
+      <path d="M60 20 L60 40 M60 80 L60 100 M20 60 L40 60 M80 60 L100 60" stroke="#79c4bd" stroke-width="1.5" opacity="0.8"/>
+    </pattern>
+    <pattern id="diamondTile" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#20536a"/>
+      <path d="M40 6 L74 40 L40 74 L6 40 Z" fill="none" stroke="#e8c579" stroke-width="2.2"/>
+      <path d="M40 20 L60 40 L40 60 L20 40 Z" fill="#2e8b8b" opacity="0.8"/>
+      <circle cx="40" cy="40" r="5" fill="#f3d99a"/>
+    </pattern>
+    <filter id="glow3"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1080" height="608" fill="url(#bg3)"/>
+  <rect x="14" y="14" width="1052" height="580" fill="url(#starTile)" opacity="0.55"/>
+  <rect x="14" y="14" width="1052" height="580" fill="none" stroke="#e8c579" stroke-width="4"/>
+
+  <!-- top-left: eight-point Hui star medallion -->
+  <g transform="translate(160,150)">
+    <circle r="96" fill="#15405a" stroke="#f0cf86" stroke-width="3"/>
+    <circle r="80" fill="none" stroke="#2e8b8b" stroke-width="3"/>
+    <path d="M0 -74 L18 -30 L58 -46 L40 -8 L82 0 L40 8 L58 46 L18 30 L0 74 L-18 30 L-58 46 L-40 8 L-82 0 L-40 -8 L-58 -46 L-18 -30 Z" fill="url(#gold3)" opacity="0.9"/>
+    <circle r="30" fill="#15405a" stroke="#2e8b8b" stroke-width="3"/>
+    <path d="M0 -20 L8 -6 L22 -6 L12 4 L16 18 L0 10 L-16 18 L-12 4 L-22 -6 L-8 -6 Z" fill="#f0cf86"/>
+  </g>
+
+  <!-- top-middle: Tangut-inspired glyph block -->
+  <g transform="translate(510,150)">
+    <rect x="-110" y="-100" width="220" height="200" fill="#e8dcc0" stroke="#b8863c" stroke-width="4"/>
+    <rect x="-100" y="-90" width="200" height="180" fill="none" stroke="#b8863c" stroke-width="2"/>
+    <g fill="#173b57" font-family="serif" font-size="62" text-anchor="middle">
+      <text x="-55" y="-10">西</text><text x="55" y="-10">夏</text>
+      <text x="-55" y="70" font-size="44">纹</text><text x="55" y="70" font-size="44">样</text>
+    </g>
+    <path d="M-92 -82 L-70 -82 M-92 -74 L-80 -74 M70 82 L92 82 M80 74 L92 74" stroke="#b8863c" stroke-width="3"/>
+  </g>
+
+  <!-- top-right: lotus arabesque -->
+  <g transform="translate(900,150)">
+    <circle r="96" fill="#15405a" stroke="#f0cf86" stroke-width="3"/>
+    <g fill="#e9c47b" stroke="#b8863c" stroke-width="2">
+      <path d="M0 -78 Q22 -48 0 -18 Q-22 -48 0 -78 Z"/>
+      <path d="M0 78 Q22 48 0 18 Q-22 48 0 78 Z"/>
+      <path d="M-78 0 Q-48 -22 -18 0 Q-48 22 -78 0 Z"/>
+      <path d="M78 0 Q48 -22 18 0 Q48 22 78 0 Z"/>
+      <path d="M-54 -54 Q-24 -44 -12 -12 Q-44 -24 -54 -54 Z"/>
+      <path d="M54 54 Q24 44 12 12 Q44 24 54 54 Z"/>
+      <path d="M54 -54 Q24 -44 12 -12 Q44 -24 54 -54 Z"/>
+      <path d="M-54 54 Q-24 44 -12 12 Q-44 24 -54 54 Z"/>
+    </g>
+    <circle r="22" fill="#c55b48" stroke="#f0cf86" stroke-width="3"/>
+    <circle r="8" fill="#f3d99a"/>
+  </g>
+
+  <!-- middle band: geometric tile strip -->
+  <rect x="14" y="270" width="1052" height="80" fill="url(#diamondTile)" stroke="#e8c579" stroke-width="3"/>
+
+  <!-- bottom-left: Hui geometric lattice -->
+  <g transform="translate(160,440)">
+    <rect x="-130" y="-95" width="260" height="190" fill="#15405a" stroke="#f0cf86" stroke-width="3"/>
+    <g fill="none" stroke="#e9c47b" stroke-width="2.5">
+      <path d="M-120 -85 L-80 -45 L-40 -85 L0 -45 L40 -85 L80 -45 L120 -85"/>
+      <path d="M-120 85 L-80 45 L-40 85 L0 45 L40 85 L80 45 L120 85"/>
+      <path d="M-120 -85 L-120 85 M120 -85 L120 85"/>
+      <path d="M-80 -45 L-80 45 M-40 -85 L-40 85 M0 -45 L0 45 M40 -85 L40 85 M80 -45 L80 45"/>
+    </g>
+    <g fill="#2e8b8b" stroke="#f0cf86" stroke-width="1.5">
+      <circle cx="-100" cy="0" r="9"/><circle cx="-20" cy="0" r="9"/><circle cx="60" cy="0" r="9"/>
+    </g>
+  </g>
+
+  <!-- bottom-middle: Hui character medallion -->
+  <g transform="translate(540,440)">
+    <circle r="92" fill="#15405a" stroke="#f0cf86" stroke-width="3"/>
+    <path d="M0 -80 L69 -40 L69 40 L0 80 L-69 40 L-69 -40 Z" fill="none" stroke="#2e8b8b" stroke-width="3"/>
+    <path d="M0 -60 L52 -30 L52 30 L0 60 L-52 30 L-52 -30 Z" fill="none" stroke="#e9c47b" stroke-width="2"/>
+    <text x="0" y="24" text-anchor="middle" font-family="serif" font-size="76" fill="#f3d99a">回</text>
+  </g>
+
+  <!-- bottom-right: interlocking patterns -->
+  <g transform="translate(900,440)">
+    <rect x="-130" y="-95" width="260" height="190" fill="#15405a" stroke="#f0cf86" stroke-width="3"/>
+    <g fill="none" stroke="#e9c47b" stroke-width="3">
+      <circle cx="-65" cy="0" r="52"/><circle cx="65" cy="0" r="52"/>
+      <circle cx="0" cy="-45" r="40"/><circle cx="0" cy="45" r="40"/>
+    </g>
+    <g fill="#2e8b8b" stroke="#f0cf86" stroke-width="2">
+      <circle cx="-65" cy="0" r="14"/><circle cx="65" cy="0" r="14"/><circle cx="0" cy="-45" r="12"/><circle cx="0" cy="45" r="12"/>
+    </g>
+    <path d="M-120 -85 L120 85 M-120 85 L120 -85" stroke="#79c4bd" stroke-width="1.5" opacity="0.7"/>
+  </g>
+
+  <!-- corner ornaments -->
+  <g fill="#f0cf86" opacity="0.9">
+    <path d="M14 14 L70 14 L70 20 L20 20 L20 70 L14 70 Z"/>
+    <path d="M1066 14 L1010 14 L1010 20 L1060 20 L1060 70 L1066 70 Z"/>
+    <path d="M14 594 L70 594 L70 588 L20 588 L20 538 L14 538 Z"/>
+    <path d="M1066 594 L1010 594 L1010 588 L1060 588 L1060 538 L1066 538 Z"/>
+  </g>
+  <g filter="url(#glow3)" opacity="0.5">
+    <circle cx="160" cy="150" r="10" fill="#f3d99a"/><circle cx="900" cy="150" r="10" fill="#f3d99a"/>
+    <circle cx="540" cy="440" r="10" fill="#f3d99a"/>
+  </g>
+</svg>
